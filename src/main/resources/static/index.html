@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Stamp Generator</title>
+</head>
+<body>
+<h2>Create Stamp</h2>
+
+<form oninput="preview()">
+  Text: <input id="text" value="APPROVED"/><br/><br/>
+  Shape:
+  <select id="shape">
+    <option>circle</option>
+    <option>rectangle</option>
+    <option>oval</option>
+  </select><br/><br/>
+
+  Color:
+  <select id="color">
+    <option>black</option>
+    <option>red</option>
+    <option>blue</option>
+  </select><br/><br/>
+
+  Size:
+  <input id="size" type="number" value="400"/><br/><br/>
+</form>
+
+<img id="preview" width="300"/>
+
+<script>
+function preview(){
+  let url = `/api/stamp?text=${text.value}&shape=${shape.value}&color=${color.value}&size=${size.value}`;
+  document.getElementById("preview").src = url;
+}
+preview();
+</script>
+
+</body>
+</html>
